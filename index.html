@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cryptocurrency Price Tracker</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #58a6ff;
+      margin-bottom: 20px;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    select, button {
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #238636;
+      color: white;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #161b22;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #30363d;
+    }
+    th {
+      background: #21262d;
+    }
+    tr:hover {
+      background: #21262d;
+    }
+    .error {
+      color: #ff6b6b;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .positive {
+      color: #2ecc71;
+    }
+    .negative {
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <h1>💰 Cryptocurrency Price Tracker</h1>
+
+  <div class="controls">
+    <select id="coinSelect" multiple size="4">
+      <option value="bitcoin">Bitcoin</option>
+      <option value="ethereum">Ethereum</option>
+      <option value="dogecoin">Dogecoin</option>
+      <option value="cardano">Cardano</option>
+      <option value="solana">Solana</option>
+      <option value="litecoin">Litecoin</option>
+      <option value="ripple">Ripple</option>
+      <option value="tron">Tron</option>
+      <option value="polkadot">Polkadot</option>
+      <option value="avalanche">Avalanche</option>
+    </select>
+    <button id="saveCoins">Save Coins</button>
+    <button id="refreshBtn">🔄 Refresh Prices</button>
+  </div>
+
+  <div class="error" id="errorMsg"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Coin</th>
+        <th>Price (USD)</th>
+        <th>24h Change</th>
+        <th>Last Updated</th>
+      </tr>
+    </thead>
+    <tbody id="priceTable"></tbody>
+  </table>
+
+  <script src="./p3.js"></script>
+</body>
+</html>
